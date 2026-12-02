@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -5,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Dashboard IPPDN-PR</title>
+<title>Dashboard IPPDN-PR | Machine Learning</title>
 
 <style>
 
@@ -50,10 +51,19 @@ h2 {
     margin: 35px 0 20px;
 }
 
+/* Grade padrão dos mapas e gráficos */
 .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
+}
+
+/* Destaque: IPPDN ao lado do K-Means */
+.grid-destaque {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 22px;
 }
 
 .card {
@@ -76,12 +86,14 @@ h2 {
     height: 520px;
     border: none;
     display: block;
+    border-radius: 6px;
 }
 
 .grafico-card img {
     width: 100%;
     height: auto;
     display: block;
+    border-radius: 5px;
 }
 
 footer {
@@ -91,10 +103,16 @@ footer {
     font-size: 13px;
 }
 
+/* Responsividade */
 @media (max-width: 800px) {
 
-    .grid {
+    .grid,
+    .grid-destaque {
         grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 30px 5%;
     }
 
     header h1 {
@@ -103,6 +121,10 @@ footer {
 
     .mapa-card iframe {
         height: 450px;
+    }
+
+    main {
+        padding: 20px 4%;
     }
 }
 
@@ -120,7 +142,8 @@ footer {
     <p>
         Análise espacial dos indicadores de vulnerabilidade,
         frequência e impacto de desastres naturais nos municípios do Paraná entre
-        2015 e 2025.
+        2015 e 2025, com aplicação complementar de técnicas de Machine Learning
+        para identificação de perfis municipais.
     </p>
 
 </header>
@@ -129,115 +152,174 @@ footer {
 
     <h2>Distribuição espacial dos indicadores</h2>
 
-    <div class="grid">
-        
-    <section class="card mapa-card">
-        <h3>Índice de Prioridade Preventiva de Desastres Naturais</h3>
-        <iframe
-            src="Mapa_IPPDN_PR.html"
-            loading="lazy"
-            title="Índice de Prioridade Preventiva de Desastres Naturais">
-        </iframe>
-    </section>
-    
-    <section class="card mapa-card">
-        <h3>Vulnerabilidade socioambiental</h3>
-        <iframe
-            src="Mapa_Vulnerabilidade_PR.html"
-            loading="lazy"
-            title="Vulnerabilidade socioambiental">
-        </iframe>
-    </section>
-    
-    <section class="card mapa-card">
-        <h3>Frequência de desastres</h3>
-        <iframe
-            src="Mapa_Frequencia_PR.html"
-            loading="lazy"
-            title="Frequência de desastres">
-        </iframe>
-    </section>
-    
-    <section class="card mapa-card">
-        <h3>Impacto dos desastres</h3>
-        <iframe
-            src="Mapa_Impacto_PR.html"
-            loading="lazy"
-            title="Impacto dos desastres">
-        </iframe>
-    </section>
-    
-    <section class="card mapa-card">
-        <h3>Perfis de municípios (K-Means)</h3>
-        <iframe
-            src="Mapa_Perfis_PR.html"
-            loading="lazy"
-            title="Perfis de municípios (K-Means)">
-        </iframe>
-    </section>
-    
+    <!-- MAPAS PRINCIPAIS: IPPDN E K-MEANS LADO A LADO -->
+
+    <div class="grid-destaque">
+
+        <section class="card mapa-card">
+
+            <h3>
+                Índice de Prioridade Preventiva de Desastres Naturais (IPPDN)
+            </h3>
+
+            <iframe
+                src="Mapa_IPPDN_PR.html"
+                loading="lazy"
+                title="Índice de Prioridade Preventiva de Desastres Naturais">
+            </iframe>
+
+        </section>
+
+        <section class="card mapa-card">
+
+            <h3>
+                Perfis de municípios (K-Means)
+            </h3>
+
+            <iframe
+                src="https://vzuza.github.io/codigos_amanha/Mapa_Perfis_PR.html"
+                loading="eager"
+                title="Perfis de municípios (K-Means)">
+            </iframe>
+
+        </section>
+
     </div>
+
+    <!-- DEMAIS MAPAS -->
+
+    <div class="grid">
+
+        <section class="card mapa-card">
+
+            <h3>Vulnerabilidade socioambiental</h3>
+
+            <iframe
+                src="Mapa_Vulnerabilidade_PR.html"
+                loading="lazy"
+                title="Vulnerabilidade socioambiental">
+            </iframe>
+
+        </section>
+
+        <section class="card mapa-card">
+
+            <h3>Frequência de desastres</h3>
+
+            <iframe
+                src="Mapa_Frequencia_PR.html"
+                loading="lazy"
+                title="Frequência de desastres">
+            </iframe>
+
+        </section>
+
+        <section class="card mapa-card">
+
+            <h3>Impacto dos desastres</h3>
+
+            <iframe
+                src="Mapa_Impacto_PR.html"
+                loading="lazy"
+                title="Impacto dos desastres">
+            </iframe>
+
+        </section>
+
+    </div>
+
+
+    <!-- GRÁFICOS E INDICADORES -->
 
     <h2>Indicadores e análises</h2>
 
     <div class="grid">
-        
-    <section class="card grafico-card">
-        <h3>Distribuição do IPPDN por grau de prioridade</h3>
-        <img
-            src="grafico_1.png"
-            alt="Distribuição do IPPDN por grau de prioridade"
-            loading="lazy">
-    </section>
-    
-    <section class="card grafico-card">
-        <h3>Distribuição dos valores do IPPDN</h3>
-        <img
-            src="grafico_2.png"
-            alt="Distribuição dos valores do IPPDN"
-            loading="lazy">
-    </section>
-    
-    <section class="card grafico-card">
-        <h3>Frequência × Impacto</h3>
-        <img
-            src="grafico_3.png"
-            alt="Frequência × Impacto"
-            loading="lazy">
-    </section>
-    
-    <section class="card grafico-card">
-        <h3>Vulnerabilidade × Frequência</h3>
-        <img
-            src="grafico_4.png"
-            alt="Vulnerabilidade × Frequência"
-            loading="lazy">
-    </section>
-    
-    <section class="card grafico-card">
-        <h3>Vulnerabilidade × Impacto</h3>
-        <img
-            src="grafico_5.png"
-            alt="Vulnerabilidade × Impacto"
-            loading="lazy">
-    </section>
-    
-    <section class="card grafico-card">
-        <h3>Perfil médio de cada grupo de municípios (K-Means)</h3>
-        <img
-            src="grafico_6.png"
-            alt="Perfil médio de cada grupo de municípios (K-Means)"
-            loading="lazy">
-    </section>
-    
-    <section class="card grafico-card">
-        <h3>Robustez do ranking a diferentes pesos</h3>
-        <img
-            src="grafico_7.png"
-            alt="Robustez do ranking a diferentes pesos"
-            loading="lazy">
-    </section>
-    
+
+        <section class="card grafico-card">
+
+            <h3>
+                Distribuição do IPPDN por grau de prioridade
+            </h3>
+
+            <img
+                src="grafico_1.png"
+                alt="Distribuição do IPPDN por grau de prioridade"
+                loading="lazy">
+
+        </section>
+
+        <section class="card grafico-card">
+
+            <h3>
+                Distribuição dos valores do IPPDN
+            </h3>
+
+            <img
+                src="grafico_2.png"
+                alt="Distribuição dos valores do IPPDN"
+                loading="lazy">
+
+        </section>
+
+        <section class="card grafico-card">
+
+            <h3>Frequência × Impacto</h3>
+
+            <img
+                src="grafico_3.png"
+                alt="Frequência versus impacto"
+                loading="lazy">
+
+        </section>
+
+        <section class="card grafico-card">
+
+            <h3>Vulnerabilidade × Frequência</h3>
+
+            <img
+                src="grafico_4.png"
+                alt="Vulnerabilidade versus frequência"
+                loading="lazy">
+
+        </section>
+
+        <section class="card grafico-card">
+
+            <h3>Vulnerabilidade × Impacto</h3>
+
+            <img
+                src="grafico_5.png"
+                alt="Vulnerabilidade versus impacto"
+                loading="lazy">
+
+        </section>
+
+        <section class="card grafico-card">
+
+            <h3>
+                Perfil médio de cada grupo de municípios (K-Means)
+            </h3>
+
+            <img
+                src="grafico_6.png"
+                alt="Perfil médio de cada grupo de municípios K-Means"
+                loading="lazy">
+
+        </section>
+
+        <section class="card grafico-card">
+
+            <h3>
+                Robustez do ranking a diferentes pesos
+            </h3>
+
+            <img
+                src="grafico_7.png"
+                alt="Robustez do ranking a diferentes pesos"
+                loading="lazy">
+
+        </section>
+
     </div>
 
 </main>
